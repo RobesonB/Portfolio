@@ -24,7 +24,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--cream);
@@ -209,7 +211,7 @@ nav a.active {
   height: 455px;
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: center 15%;
 }
 
 .visual-caption {
@@ -459,11 +461,21 @@ footer a {
 }
 
 @media(max-width: 550px) {
-  .brand-name { font-size: 16px; }
-  .brand-divider { display: none; }
-  .brand-course { font-size: 10px; }
+  .brand-name {
+    font-size: 16px;
+  }
 
-  .hero-content { padding: 45px 7%; }
+  .brand-divider {
+    display: none;
+  }
+
+  .brand-course {
+    font-size: 10px;
+  }
+
+  .hero-content {
+    padding: 45px 7%;
+  }
 
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -473,9 +485,13 @@ footer a {
     grid-template-columns: 1fr;
   }
 
-  .overview h2 { font-size: 30px; }
+  .overview h2 {
+    font-size: 30px;
+  }
 
-  main { padding: 40px 6%; }
+  main {
+    padding: 40px 6%;
+  }
 }
 </style>
 </head>
@@ -486,6 +502,7 @@ footer a {
 
 <header>
   <div class="brand">
+
     <img
       class="seal"
       src="https://commons.wikimedia.org/wiki/Special:FilePath/Cornell_University_seal.svg"
@@ -500,6 +517,7 @@ footer a {
       ENGINEERING PORTFOLIO
       <span>ENGRD 2020</span>
     </div>
+
   </div>
 
   <nav>
