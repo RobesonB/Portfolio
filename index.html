@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedestrian Bridge | Engineering Portfolio</title>
+
+<style>
+:root {
+  --navy: #142b45;
+  --blue: #315d82;
+  --light: #edf2f7;
+  --text: #263746;
+  --muted: #687887;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #f7f9fc;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover { color: #a9c9e8; }
+
+.hero {
+  background: linear-gradient(120deg, #142b45, #315d82);
+  color: white;
+  padding: 95px 8% 85px;
+}
+
+.eyebrow {
+  color: #b9d4ed;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.1;
+  margin: 20px 0;
+  max-width: 750px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #d6e1ed;
+  font-size: 17px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 30px;
+  background: white;
+  color: var(--navy);
+  padding: 12px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: white;
+  margin: -1px 8% 0;
+  box-shadow: 0 5px 20px #142b4510;
+}
+
+.stat {
+  padding: 25px;
+  text-align: center;
+  border-right: 1px solid #e5eaf0;
+}
+
+.stat strong {
+  display: block;
+  color: var(--navy);
+  font-size: 28px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 32px;
+  margin: 8px 0 15px;
+}
+
+.intro {
+  max-width: 750px;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e4eaf0;
+  border-radius: 6px;
+  transition: transform .2s;
+}
+
+.card:hover { transform: translateY(-4px); }
+
+.number {
+  color: #7295b5;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  background: var(--light);
+  padding: 55px;
+  border-radius: 6px;
+  margin-top: 65px;
+}
+
+.about p {
+  max-width: 750px;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--navy);
+  color: #d6e1ed;
+  padding: 30px 8%;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 750px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  header { align-items: flex-start; flex-direction: column; }
+  .stats { margin-left: 4%; margin-right: 4%; }
+  .about { padding: 30px; }
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { border-right: 0; border-bottom: 1px solid #e5eaf0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ENGINEERING PORTFOLIO</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#design">Design Process</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Cornell University | ENGRD 2020</div>
+  <h1>Pedestrian Bridge Design</h1>
+  <p>
+    Structural analysis, engineering design, and optimization
+    of a lightweight pedestrian bridge using truss systems.
+  </p>
+  <a href="#design" class="hero-button">Explore the Project →</a>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong>12 m</strong>
+    <span>Bridge Span</span>
+  </div>
+  <div class="stat">
+    <strong>2.8 m</strong>
+    <span>Truss Height</span>
+  </div>
+  <div class="stat">
+    <strong>30 kN</strong>
+    <span>Pedestrian Load</span>
+  </div>
+</section>
+
+<main>
+
+<section id="overview">
+  <div class="section-label">01 / Project Overview</div>
+  <h2>Engineering the Bridge</h2>
+  <p class="intro">
+    This project investigates the structural design of a
+    pedestrian bridge across a gorge in Ithaca, New York.
+    The goal is to develop a structurally safe and lightweight
+    bridge while satisfying the project's strength, stability,
+    and deflection requirements.
+  </p>
+</section>
+
+<section id="design">
+  <div class="section-label">02 / Engineering Process</div>
+  <h2>Design & Analysis</h2>
+  <p class="intro">
+    Explore the engineering process, from initial truss
+    concepts through structural verification and final design.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Concept Development</h3>
+      <p>Initial Pratt and Warren truss configurations and geometric comparisons.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Loading Analysis</h3>
+      <p>Bridge loading, force distribution, and support reactions.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Member Forces</h3>
+      <p>Truss analysis using the method of joints and sections.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Material Selection</h3>
+      <p>Material properties, cross-sections, and member stresses.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">05</div>
+      <h3>Structural Verification</h3>
+      <p>Factor of safety, compression buckling, and deflection.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">06</div>
+      <h3>Optimization</h3>
+      <p>Structural weight calculations and final design improvements.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="section-label">03 / Project Objective</div>
+  <h2>Designing for Performance</h2>
+  <p>
+    The project focuses on balancing structural strength,
+    stiffness, and material efficiency. Each design decision
+    will be supported by engineering analysis and verification
+    against the project requirements.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Cornell University | ENGRD 2020 | Pedestrian Bridge Design Portfolio
+</footer>
+
+</body>
+</html>
