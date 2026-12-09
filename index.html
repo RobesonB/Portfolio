@@ -4,13 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedestrian Bridge Design | Cornell Engineering</title>
+
+<title>Pedestrian Bridge Design | Engineering Portfolio</title>
+
+<meta name="description" content="Structural design and analysis of a pedestrian bridge in Ithaca, New York.">
 
 <style>
 :root {
   --cream: #f8f4ec;
   --navy: #14283e;
-  --red: #b04418;
+  --red: #b31b1b;
   --muted: #66717c;
   --line: #ded8cd;
   --white: #ffffff;
@@ -31,7 +34,7 @@ body {
   line-height: 1.6;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
 header {
   min-height: 85px;
@@ -51,22 +54,17 @@ header {
 }
 
 .seal {
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--red);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--red);
-  font-family: Georgia, serif;
-  font-size: 23px;
-  font-weight: bold;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-name {
   font-family: Georgia, serif;
   font-size: 20px;
   color: var(--red);
+  white-space: nowrap;
 }
 
 .brand-divider {
@@ -79,6 +77,7 @@ header {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .brand-course span {
@@ -91,13 +90,14 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 25px;
+  flex-wrap: wrap;
 }
 
 nav a {
   text-decoration: none;
   color: var(--navy);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   padding: 10px 0;
   transition: color .2s;
@@ -146,6 +146,7 @@ nav a.active {
 }
 
 .hero h1 {
+  font-family: Georgia, serif;
   font-size: clamp(42px, 5vw, 70px);
   line-height: 1.03;
   letter-spacing: -2px;
@@ -181,7 +182,7 @@ nav a.active {
 }
 
 .btn-primary:hover {
-  background: #87330f;
+  background: #861515;
   transform: translateY(-2px);
 }
 
@@ -195,46 +196,38 @@ nav a.active {
   color: white;
 }
 
-/* BRIDGE VISUAL */
+/* REAL BRIDGE PHOTOGRAPH */
 
 .hero-visual {
   min-height: 455px;
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(20,40,62,.08), rgba(20,40,62,.5)),
-    linear-gradient(120deg, #879b79, #354c3d 55%, #233c42);
+  background: #263b31;
 }
 
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 75% 20%, #d2bd8b55, transparent 40%),
-    linear-gradient(165deg, transparent 55%, #172e30 56%);
-}
-
-.bridge-art {
-  position: absolute;
+.hero-visual img {
   width: 100%;
-  height: 100%;
-  inset: 0;
-}
-
-.bridge-art svg {
-  width: 100%;
-  height: 100%;
+  height: 455px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .visual-caption {
   position: absolute;
-  bottom: 20px;
-  right: 25px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 18px;
+  background: rgba(20, 40, 62, 0.82);
   color: white;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.visual-caption a {
+  color: #f5d8b8;
+  text-decoration: underline;
 }
 
 /* SPECIFICATIONS */
@@ -277,19 +270,12 @@ nav a.active {
   text-transform: uppercase;
 }
 
-/* OVERVIEW */
+/* MAIN CONTENT */
 
 main {
   max-width: 1500px;
   margin: auto;
   padding: 55px 4%;
-}
-
-.overview {
-  display: grid;
-  grid-template-columns: 42% 58%;
-  gap: 35px;
-  align-items: center;
 }
 
 .section-label {
@@ -300,7 +286,15 @@ main {
   text-transform: uppercase;
 }
 
-.overview h2 {
+.overview {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  gap: 35px;
+  align-items: center;
+}
+
+.overview h2,
+.content-section h2 {
   font-family: Georgia, serif;
   font-size: 36px;
   margin: 8px 0 12px;
@@ -347,17 +341,16 @@ main {
   line-height: 1.4;
 }
 
-/* LOWER SECTIONS */
+/* PROJECT SECTIONS */
 
 .content-section {
   padding: 65px 0;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
 }
 
 .content-section h2 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  margin: 8px 0 12px;
+  margin-bottom: 12px;
 }
 
 .content-intro {
@@ -392,24 +385,34 @@ main {
 
 .design-placeholder {
   margin-top: 18px;
-  min-height: 130px;
+  min-height: 150px;
   background: #f0eade;
   border-radius: 5px;
   display: grid;
   place-items: center;
   color: #8b8275;
   font-size: 13px;
+  text-align: center;
+  padding: 15px;
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 20px;
 }
 
 footer {
   background: var(--navy);
   color: white;
-  padding: 28px 5%;
+  padding: 30px 5%;
   text-align: center;
   font-size: 12px;
 }
 
-/* MOBILE */
+footer a {
+  color: #f5d8b8;
+}
 
 @media(max-width: 950px) {
   header {
@@ -420,14 +423,17 @@ footer {
     width: 100%;
     gap: 20px;
     overflow-x: auto;
+    flex-wrap: nowrap;
   }
 
   .hero {
     grid-template-columns: 1fr;
   }
 
-  .hero-visual {
+  .hero-visual,
+  .hero-visual img {
     min-height: 320px;
+    height: 320px;
   }
 
   .overview {
@@ -453,10 +459,19 @@ footer {
   .brand-name { font-size: 16px; }
   .brand-divider { display: none; }
   .brand-course { font-size: 10px; }
+
   .hero-content { padding: 45px 7%; }
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
-  .design-grid { grid-template-columns: 1fr; }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .design-grid {
+    grid-template-columns: 1fr;
+  }
+
   .overview h2 { font-size: 30px; }
+
   main { padding: 40px 6%; }
 }
 </style>
@@ -464,11 +479,21 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <div class="brand">
-    <div class="seal">C</div>
+
+    <img
+      class="seal"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Cornell_University_seal.svg"
+      alt="Cornell University seal"
+    >
+
     <div class="brand-name">Cornell University</div>
+
     <div class="brand-divider"></div>
+
     <div class="brand-course">
       ENGINEERING PORTFOLIO
       <span>ENGRD 2020</span>
@@ -485,9 +510,12 @@ footer {
   </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
 
   <div class="hero-content">
+
     <div class="eyebrow">Structural Design & Analysis</div>
 
     <h1>Pedestrian<br>Bridge Design</h1>
@@ -499,76 +527,70 @@ footer {
     </p>
 
     <div class="hero-buttons">
+
       <a href="#overview" class="btn btn-primary">
         Explore the Project →
       </a>
 
-      <a href="https://github.com/RobesonB/pedestrian-bridge-portfolio"
-         class="btn btn-outline" target="_blank">
+      <a
+        href="https://github.com/RobesonB/pedestrian-bridge-portfolio"
+        class="btn btn-outline"
+        target="_blank"
+        rel="noopener">
         View on GitHub
       </a>
+
     </div>
   </div>
 
-  <div class="hero-visual">
-    <div class="bridge-art">
-      <svg viewBox="0 0 1000 500"
-           preserveAspectRatio="xMidYMid meet"
-           xmlns="http://www.w3.org/2000/svg">
+  <!-- REAL PHOTOGRAPH: CORNELL TROLLEY FOOTBRIDGE -->
 
-        <g fill="none" stroke="#d5c9a9"
-           stroke-width="8" stroke-linecap="round"
-           stroke-linejoin="round">
+  <figure class="hero-visual">
 
-          <!-- Main truss chords -->
-          <path d="M55 330 L945 250"/>
-          <path d="M55 145 L945 65"/>
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Cornell_University_Trolley_Footbridge,_Spring_2026.jpg"
+      alt="Cornell University Trolley Footbridge crossing Cascadilla Gorge in Ithaca, New York"
+      loading="eager"
+    >
 
-          <!-- Vertical members -->
-          <path d="M175 135 L175 320"/>
-          <path d="M345 120 L345 305"/>
-          <path d="M515 105 L515 290"/>
-          <path d="M685 90 L685 275"/>
-          <path d="M855 75 L855 260"/>
+    <figcaption class="visual-caption">
+      Reference photograph: Cornell University Trolley
+      Footbridge, Cascadilla Gorge, Ithaca, NY.
+      Photograph by
+      <a
+        href="https://commons.wikimedia.org/wiki/User:Eddie891"
+        target="_blank"
+        rel="noopener">
+        Eddie891
+      </a>
+      /
+      <a
+        href="https://commons.wikimedia.org/wiki/File:Cornell_University_Trolley_Footbridge,_Spring_2026.jpg"
+        target="_blank"
+        rel="noopener">
+        Wikimedia Commons
+      </a>
+      /
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="noopener">
+        CC BY-SA 4.0
+      </a>.
+      Unmodified.
+    </figcaption>
 
-          <!-- Diagonal members -->
-          <path d="M55 330 L175 135"/>
-          <path d="M175 135 L345 305"/>
-          <path d="M345 120 L515 290"/>
-          <path d="M515 105 L685 275"/>
-          <path d="M685 90 L855 260"/>
-          <path d="M855 75 L945 250"/>
-        </g>
-
-        <!-- Deck -->
-        <path d="M45 345 L950 265"
-              stroke="#b28b5d" stroke-width="15"
-              fill="none"/>
-
-        <!-- Deck supports -->
-        <path d="M75 345 L50 430 M925 267 L960 355"
-              stroke="#c4b18f" stroke-width="12"
-              fill="none"/>
-
-        <!-- Nodes -->
-        <g fill="#f8f4ec">
-          <circle cx="55" cy="330" r="8"/>
-          <circle cx="175" cy="135" r="8"/>
-          <circle cx="345" cy="120" r="8"/>
-          <circle cx="515" cy="105" r="8"/>
-          <circle cx="685" cy="90" r="8"/>
-          <circle cx="855" cy="75" r="8"/>
-          <circle cx="945" cy="250" r="8"/>
-        </g>
-      </svg>
-    </div>
-    <div class="visual-caption">Structural concept visualization</div>
-  </div>
+  </figure>
 
 </section>
 
+<!-- PROJECT SPECIFICATIONS -->
+
 <section class="specifications">
-  <div class="spec-title">PROJECT<br>SPECIFICATIONS</div>
+
+  <div class="spec-title">
+    PROJECT<br>SPECIFICATIONS
+  </div>
 
   <div class="spec">
     <strong>12.0 m</strong>
@@ -589,14 +611,19 @@ footer {
     <strong>30 kN</strong>
     <span>Total Pedestrian Load</span>
   </div>
+
 </section>
 
 <main>
 
+<!-- OVERVIEW -->
+
 <section class="overview" id="overview">
 
   <div>
+
     <div class="section-label">01 / Project Overview</div>
+
     <h2>Engineering the Bridge</h2>
 
     <p>
@@ -606,12 +633,15 @@ footer {
       and lightweight bridge while satisfying the project's
       strength, stability, and deflection requirements.
     </p>
+
   </div>
 
   <div class="process">
+
     <div class="process-title">DESIGN PROCESS</div>
 
     <div class="process-grid">
+
       <div class="process-card">
         <div class="process-icon">△</div>
         <h3>Concept<br>Development</h3>
@@ -631,13 +661,18 @@ footer {
         <div class="process-icon">▱</div>
         <h3>Design<br>Verification</h3>
       </div>
+
     </div>
   </div>
 
 </section>
 
+<!-- CONCEPT DEVELOPMENT -->
+
 <section class="content-section" id="design">
+
   <div class="section-label">02 / Concept Development</div>
+
   <h2>Exploring Truss Configurations</h2>
 
   <p class="content-intro">
@@ -651,6 +686,7 @@ footer {
     <div class="design-card">
       <h3>Pratt Truss</h3>
       <p>Initial configuration and geometric analysis.</p>
+
       <div class="design-placeholder">
         Pratt truss drawing will be added here
       </div>
@@ -659,49 +695,75 @@ footer {
     <div class="design-card">
       <h3>Warren Truss</h3>
       <p>Initial configuration and geometric analysis.</p>
+
       <div class="design-placeholder">
         Warren truss drawing will be added here
       </div>
     </div>
 
   </div>
+
 </section>
 
+<!-- STRUCTURAL ANALYSIS -->
+
 <section class="content-section" id="analysis">
+
   <div class="section-label">03 / Engineering Analysis</div>
+
   <h2>Structural Analysis</h2>
+
   <p class="content-intro">
     Loading conditions, support reactions, and internal
     member forces will be evaluated for both truss configurations.
   </p>
+
 </section>
 
+<!-- RESULTS -->
+
 <section class="content-section" id="results">
+
   <div class="section-label">04 / Verification & Results</div>
+
   <h2>Structural Performance</h2>
+
   <p class="content-intro">
     Material selection, member sizing, factor of safety,
     buckling, and deflection will be documented here
     as the analysis is completed.
   </p>
+
 </section>
 
+<!-- FINAL DESIGN -->
+
 <section class="content-section" id="final">
+
   <div class="section-label">05 / Final Design</div>
+
   <h2>Final Bridge Configuration</h2>
+
   <p class="content-intro">
     The final section will present the selected bridge
     configuration, completed engineering drawings,
     and verified design specifications.
   </p>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   Cornell University | ENGRD 2020
   <br>
   Pedestrian Bridge Design & Structural Analysis
+  <br>
+  Independent student project; not an official Cornell University publication.
+
 </footer>
 
 </body>
