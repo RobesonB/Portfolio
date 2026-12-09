@@ -4,219 +4,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedestrian Bridge | Engineering Portfolio</title>
+<title>Pedestrian Bridge Design | Cornell Engineering</title>
 
 <style>
 :root {
-  --navy: #142b45;
-  --blue: #315d82;
-  --light: #edf2f7;
-  --text: #263746;
-  --muted: #687887;
+  --cream: #f8f4ec;
+  --navy: #14283e;
+  --red: #b04418;
+  --muted: #66717c;
+  --line: #ded8cd;
+  --white: #ffffff;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: Arial, sans-serif;
-  color: var(--text);
-  background: #f7f9fc;
-  line-height: 1.7;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
+/* NAVIGATION */
+
 header {
-  background: var(--navy);
-  color: white;
-  padding: 18px 8%;
+  min-height: 85px;
+  padding: 12px 4%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
 }
 
 .brand {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seal {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--red);
+}
+
+.brand-divider {
+  height: 42px;
+  border-left: 1px solid #c9c1b5;
+  margin: 0 12px;
+}
+
+.brand-course {
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
+.brand-course span {
+  display: block;
+  font-weight: normal;
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+
 nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  align-items: center;
+  gap: 32px;
 }
 
 nav a {
-  color: white;
   text-decoration: none;
-  font-size: 13px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+  transition: color .2s;
 }
 
-nav a:hover { color: #a9c9e8; }
+nav a:hover,
+nav a.active {
+  color: var(--red);
+}
+
+nav a.active {
+  border-bottom: 3px solid var(--red);
+}
+
+/* HERO */
 
 .hero {
-  background: linear-gradient(120deg, #142b45, #315d82);
-  color: white;
-  padding: 95px 8% 85px;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 455px;
+}
+
+.hero-content {
+  padding: 50px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .eyebrow {
-  color: #b9d4ed;
   font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.eyebrow::after {
+  content: "";
+  height: 4px;
+  width: 55px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 70px);
+  line-height: 1.03;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #4f5964;
+  max-width: 480px;
+  margin-bottom: 27px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  display: inline-block;
+  transition: .2s;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #87330f;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: white;
+}
+
+/* BRIDGE VISUAL */
+
+.hero-visual {
+  min-height: 455px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(20,40,62,.08), rgba(20,40,62,.5)),
+    linear-gradient(120deg, #879b79, #354c3d 55%, #233c42);
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 20%, #d2bd8b55, transparent 40%),
+    linear-gradient(165deg, transparent 55%, #172e30 56%);
+}
+
+.bridge-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.bridge-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* SPECIFICATIONS */
+
+.specifications {
+  padding: 25px 4%;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  align-items: center;
+  background: #f0eade;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-title {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding-left: 20px;
+  border-left: 6px solid var(--red);
+}
+
+.spec {
+  text-align: center;
+  padding: 8px 12px;
+  border-left: 1px solid #d4cbbc;
+}
+
+.spec strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 31px;
+}
+
+.spec span {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* OVERVIEW */
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 55px 4%;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  gap: 35px;
+  align-items: center;
+}
+
+.section-label {
+  font-size: 12px;
+  color: var(--red);
   font-weight: bold;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-.hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  line-height: 1.1;
-  margin: 20px 0;
-  max-width: 750px;
+.overview h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 8px 0 12px;
 }
 
-.hero p {
-  max-width: 650px;
-  color: #d6e1ed;
-  font-size: 17px;
+.overview p {
+  max-width: 540px;
+  color: #4f5964;
+  font-size: 16px;
 }
 
-.hero-button {
-  display: inline-block;
-  margin-top: 30px;
-  background: white;
-  color: var(--navy);
-  padding: 12px 22px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
+.process {
+  border-left: 1px solid #c9c1b5;
+  padding-left: 35px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: white;
-  margin: -1px 8% 0;
-  box-shadow: 0 5px 20px #142b4510;
-}
-
-.stat {
-  padding: 25px;
-  text-align: center;
-  border-right: 1px solid #e5eaf0;
-}
-
-.stat strong {
-  display: block;
-  color: var(--navy);
-  font-size: 28px;
-}
-
-.stat span {
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 75px 25px;
-}
-
-.section-label {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-h2 {
-  color: var(--navy);
-  font-size: 32px;
-  margin: 8px 0 15px;
-}
-
-.intro {
-  max-width: 750px;
-  color: var(--muted);
-  margin-bottom: 40px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border: 1px solid #e4eaf0;
-  border-radius: 6px;
-  transition: transform .2s;
-}
-
-.card:hover { transform: translateY(-4px); }
-
-.number {
-  color: #7295b5;
+.process-title {
   font-size: 13px;
   font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
 }
 
-.card h3 {
-  color: var(--navy);
-  margin: 10px 0;
-  font-size: 18px;
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
 
-.card p {
+.process-card {
+  background: #f0eade;
+  border-radius: 9px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.process-icon {
+  font-size: 33px;
+  margin-bottom: 8px;
+}
+
+.process-card h3 {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* LOWER SECTIONS */
+
+.content-section {
+  padding: 65px 0;
+  border-top: 1px solid var(--line);
+}
+
+.content-section h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  margin: 8px 0 12px;
+}
+
+.content-intro {
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.design-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.design-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.design-card p {
   color: var(--muted);
   font-size: 14px;
 }
 
-.about {
-  background: var(--light);
-  padding: 55px;
-  border-radius: 6px;
-  margin-top: 65px;
-}
-
-.about p {
-  max-width: 750px;
-  color: var(--muted);
+.design-placeholder {
+  margin-top: 18px;
+  min-height: 130px;
+  background: #f0eade;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: #8b8275;
+  font-size: 13px;
 }
 
 footer {
   background: var(--navy);
-  color: #d6e1ed;
-  padding: 30px 8%;
+  color: white;
+  padding: 28px 5%;
   text-align: center;
   font-size: 12px;
 }
 
-@media (max-width: 750px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  header { align-items: flex-start; flex-direction: column; }
-  .stats { margin-left: 4%; margin-right: 4%; }
-  .about { padding: 30px; }
+/* MOBILE */
+
+@media(max-width: 950px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  nav {
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+  }
+
+  .process {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .specifications {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .spec-title {
+    grid-column: 1 / -1;
+  }
 }
 
-@media (max-width: 480px) {
-  .cards { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr; }
-  .stat { border-right: 0; border-bottom: 1px solid #e5eaf0; }
+@media(max-width: 550px) {
+  .brand-name { font-size: 16px; }
+  .brand-divider { display: none; }
+  .brand-course { font-size: 10px; }
+  .hero-content { padding: 45px 7%; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .design-grid { grid-template-columns: 1fr; }
+  .overview h2 { font-size: 30px; }
+  main { padding: 40px 6%; }
 }
 </style>
 </head>
@@ -224,115 +465,243 @@ footer {
 <body>
 
 <header>
-  <div class="brand">ENGINEERING PORTFOLIO</div>
+  <div class="brand">
+    <div class="seal">C</div>
+    <div class="brand-name">Cornell University</div>
+    <div class="brand-divider"></div>
+    <div class="brand-course">
+      ENGINEERING PORTFOLIO
+      <span>ENGRD 2020</span>
+    </div>
+  </div>
+
   <nav>
+    <a href="#home" class="active">Home</a>
     <a href="#overview">Overview</a>
     <a href="#design">Design Process</a>
-    <a href="#about">About</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#results">Results</a>
+    <a href="#final">Final Design</a>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="eyebrow">Cornell University | ENGRD 2020</div>
-  <h1>Pedestrian Bridge Design</h1>
-  <p>
-    Structural analysis, engineering design, and optimization
-    of a lightweight pedestrian bridge using truss systems.
-  </p>
-  <a href="#design" class="hero-button">Explore the Project →</a>
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="eyebrow">Structural Design & Analysis</div>
+
+    <h1>Pedestrian<br>Bridge Design</h1>
+
+    <p>
+      Structural analysis, design, and optimization of a
+      lightweight pedestrian bridge using Pratt and Warren
+      truss configurations.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#overview" class="btn btn-primary">
+        Explore the Project →
+      </a>
+
+      <a href="https://github.com/RobesonB/pedestrian-bridge-portfolio"
+         class="btn btn-outline" target="_blank">
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="bridge-art">
+      <svg viewBox="0 0 1000 500"
+           preserveAspectRatio="xMidYMid meet"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <g fill="none" stroke="#d5c9a9"
+           stroke-width="8" stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <!-- Main truss chords -->
+          <path d="M55 330 L945 250"/>
+          <path d="M55 145 L945 65"/>
+
+          <!-- Vertical members -->
+          <path d="M175 135 L175 320"/>
+          <path d="M345 120 L345 305"/>
+          <path d="M515 105 L515 290"/>
+          <path d="M685 90 L685 275"/>
+          <path d="M855 75 L855 260"/>
+
+          <!-- Diagonal members -->
+          <path d="M55 330 L175 135"/>
+          <path d="M175 135 L345 305"/>
+          <path d="M345 120 L515 290"/>
+          <path d="M515 105 L685 275"/>
+          <path d="M685 90 L855 260"/>
+          <path d="M855 75 L945 250"/>
+        </g>
+
+        <!-- Deck -->
+        <path d="M45 345 L950 265"
+              stroke="#b28b5d" stroke-width="15"
+              fill="none"/>
+
+        <!-- Deck supports -->
+        <path d="M75 345 L50 430 M925 267 L960 355"
+              stroke="#c4b18f" stroke-width="12"
+              fill="none"/>
+
+        <!-- Nodes -->
+        <g fill="#f8f4ec">
+          <circle cx="55" cy="330" r="8"/>
+          <circle cx="175" cy="135" r="8"/>
+          <circle cx="345" cy="120" r="8"/>
+          <circle cx="515" cy="105" r="8"/>
+          <circle cx="685" cy="90" r="8"/>
+          <circle cx="855" cy="75" r="8"/>
+          <circle cx="945" cy="250" r="8"/>
+        </g>
+      </svg>
+    </div>
+    <div class="visual-caption">Structural concept visualization</div>
+  </div>
+
 </section>
 
-<section class="stats">
-  <div class="stat">
-    <strong>12 m</strong>
+<section class="specifications">
+  <div class="spec-title">PROJECT<br>SPECIFICATIONS</div>
+
+  <div class="spec">
+    <strong>12.0 m</strong>
     <span>Bridge Span</span>
   </div>
-  <div class="stat">
+
+  <div class="spec">
     <strong>2.8 m</strong>
     <span>Truss Height</span>
   </div>
-  <div class="stat">
+
+  <div class="spec">
+    <strong>2.0 m</strong>
+    <span>Bridge Width</span>
+  </div>
+
+  <div class="spec">
     <strong>30 kN</strong>
-    <span>Pedestrian Load</span>
+    <span>Total Pedestrian Load</span>
   </div>
 </section>
 
 <main>
 
-<section id="overview">
-  <div class="section-label">01 / Project Overview</div>
-  <h2>Engineering the Bridge</h2>
-  <p class="intro">
-    This project investigates the structural design of a
-    pedestrian bridge across a gorge in Ithaca, New York.
-    The goal is to develop a structurally safe and lightweight
-    bridge while satisfying the project's strength, stability,
-    and deflection requirements.
-  </p>
+<section class="overview" id="overview">
+
+  <div>
+    <div class="section-label">01 / Project Overview</div>
+    <h2>Engineering the Bridge</h2>
+
+    <p>
+      This project investigates the structural design of a
+      pedestrian bridge across a gorge in Ithaca, New York.
+      The goal is to develop a structurally safe, efficient,
+      and lightweight bridge while satisfying the project's
+      strength, stability, and deflection requirements.
+    </p>
+  </div>
+
+  <div class="process">
+    <div class="process-title">DESIGN PROCESS</div>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-icon">△</div>
+        <h3>Concept<br>Development</h3>
+      </div>
+
+      <div class="process-card">
+        <div class="process-icon">↓</div>
+        <h3>Loading<br>& Reactions</h3>
+      </div>
+
+      <div class="process-card">
+        <div class="process-icon">◇</div>
+        <h3>Member<br>Analysis</h3>
+      </div>
+
+      <div class="process-card">
+        <div class="process-icon">▱</div>
+        <h3>Design<br>Verification</h3>
+      </div>
+    </div>
+  </div>
+
 </section>
 
-<section id="design">
-  <div class="section-label">02 / Engineering Process</div>
-  <h2>Design & Analysis</h2>
-  <p class="intro">
-    Explore the engineering process, from initial truss
-    concepts through structural verification and final design.
+<section class="content-section" id="design">
+  <div class="section-label">02 / Concept Development</div>
+  <h2>Exploring Truss Configurations</h2>
+
+  <p class="content-intro">
+    Two structural configurations are being investigated:
+    the Pratt truss and the Warren truss. Both will be
+    evaluated using consistent bridge dimensions and loading.
   </p>
 
-  <div class="cards">
-    <div class="card">
-      <div class="number">01</div>
-      <h3>Concept Development</h3>
-      <p>Initial Pratt and Warren truss configurations and geometric comparisons.</p>
+  <div class="design-grid">
+
+    <div class="design-card">
+      <h3>Pratt Truss</h3>
+      <p>Initial configuration and geometric analysis.</p>
+      <div class="design-placeholder">
+        Pratt truss drawing will be added here
+      </div>
     </div>
 
-    <div class="card">
-      <div class="number">02</div>
-      <h3>Loading Analysis</h3>
-      <p>Bridge loading, force distribution, and support reactions.</p>
+    <div class="design-card">
+      <h3>Warren Truss</h3>
+      <p>Initial configuration and geometric analysis.</p>
+      <div class="design-placeholder">
+        Warren truss drawing will be added here
+      </div>
     </div>
 
-    <div class="card">
-      <div class="number">03</div>
-      <h3>Member Forces</h3>
-      <p>Truss analysis using the method of joints and sections.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">04</div>
-      <h3>Material Selection</h3>
-      <p>Material properties, cross-sections, and member stresses.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">05</div>
-      <h3>Structural Verification</h3>
-      <p>Factor of safety, compression buckling, and deflection.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">06</div>
-      <h3>Optimization</h3>
-      <p>Structural weight calculations and final design improvements.</p>
-    </div>
   </div>
 </section>
 
-<section id="about" class="about">
-  <div class="section-label">03 / Project Objective</div>
-  <h2>Designing for Performance</h2>
-  <p>
-    The project focuses on balancing structural strength,
-    stiffness, and material efficiency. Each design decision
-    will be supported by engineering analysis and verification
-    against the project requirements.
+<section class="content-section" id="analysis">
+  <div class="section-label">03 / Engineering Analysis</div>
+  <h2>Structural Analysis</h2>
+  <p class="content-intro">
+    Loading conditions, support reactions, and internal
+    member forces will be evaluated for both truss configurations.
+  </p>
+</section>
+
+<section class="content-section" id="results">
+  <div class="section-label">04 / Verification & Results</div>
+  <h2>Structural Performance</h2>
+  <p class="content-intro">
+    Material selection, member sizing, factor of safety,
+    buckling, and deflection will be documented here
+    as the analysis is completed.
+  </p>
+</section>
+
+<section class="content-section" id="final">
+  <div class="section-label">05 / Final Design</div>
+  <h2>Final Bridge Configuration</h2>
+  <p class="content-intro">
+    The final section will present the selected bridge
+    configuration, completed engineering drawings,
+    and verified design specifications.
   </p>
 </section>
 
 </main>
 
 <footer>
-  Cornell University | ENGRD 2020 | Pedestrian Bridge Design Portfolio
+  Cornell University | ENGRD 2020
+  <br>
+  Pedestrian Bridge Design & Structural Analysis
 </footer>
 
 </body>
